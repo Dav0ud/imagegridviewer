@@ -9,6 +9,17 @@ enum BurstLibraryError: Error, Equatable {
     case loadingFailed(reason: String)
 }
 
+extension BurstLibraryError: LocalizedError {
+    var errorDescription: String? {
+        switch self {
+        case .frameNotFound:
+            return "That photo could no longer be found in your library."
+        case .loadingFailed(let reason):
+            return reason
+        }
+    }
+}
+
 /// Abstraction over reading burst sequences from the Photos library, so
 /// view models can be unit tested against a fake without touching
 /// PhotoKit or requiring photo library access.
