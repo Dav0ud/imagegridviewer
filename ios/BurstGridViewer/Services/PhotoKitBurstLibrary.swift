@@ -1,3 +1,5 @@
+import CoreGraphics
+import Foundation
 import Photos
 
 /// PhotoKit-backed `BurstLibraryProviding`. An actor because PHAsset

@@ -1,3 +1,5 @@
+import Foundation
+
 /// Errors surfaced by `BurstLibraryProviding` and `BurstImageLoading`
 /// implementations.
 enum BurstLibraryError: Error, Equatable {
