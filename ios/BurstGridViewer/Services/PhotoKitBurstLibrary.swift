@@ -64,7 +64,7 @@ actor PhotoKitBurstLibrary: BurstLibraryProviding {
                 BurstFrame(
                     id: asset.localIdentifier,
                     creationDate: asset.creationDate,
-                    pixelSize: CGSize(width: asset.pixelWidth, height: asset.pixelHeight),
+                    pixelSize: CGSize(width: CGFloat(asset.pixelWidth), height: CGFloat(asset.pixelHeight)),
                     isFavorite: asset.isFavorite
                 )
             )
