@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 
 /// One photo within a burst sequence.
-struct BurstFrame: Identifiable, Equatable {
+struct BurstFrame: Identifiable, Hashable {
     /// The underlying `PHAsset.localIdentifier`.
     let id: String
     let creationDate: Date?

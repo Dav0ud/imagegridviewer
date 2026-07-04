@@ -2,7 +2,8 @@ import Foundation
 
 /// A group of photos captured as a single burst (`PHAsset.burstIdentifier`),
 /// e.g. from holding down the shutter button.
-struct Burst: Identifiable, Equatable {
+/// `Hashable` so it can be used as a `NavigationStack` path element.
+struct Burst: Identifiable, Hashable {
     /// The underlying `PHAsset.burstIdentifier`.
     let id: String
     /// Frames in capture order.

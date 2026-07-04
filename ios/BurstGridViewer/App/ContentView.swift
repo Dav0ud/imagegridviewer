@@ -1,25 +1,28 @@
 import SwiftUI
 
-/// Temporary placeholder root view. Replaced by the burst browser once the
-/// Photos integration lands (see project TODOs in ios/README.md).
+/// Root view: browse bursts, then drill into a synced zoom/pan grid for
+/// whichever one is selected.
 struct ContentView: View {
+    let library: BurstLibraryProviding
+    let imageLoader: BurstImageLoading
+
+    @State private var path: [Burst] = []
+
     var body: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "square.grid.2x2")
-                .font(.system(size: 48))
-                .foregroundStyle(.tint)
-            Text("Burst Grid Viewer")
-                .font(.title2)
-                .bold()
-            Text("Coming soon: browse your camera's burst sequences.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 32)
+        NavigationStack(path: $path) {
+            BurstListView(library: library, imageLoader: imageLoader) { burst in
+                path.append(burst)
+            }
+            .navigationDestination(for: Burst.self) { burst in
+                BurstGridView(burst: burst, imageLoader: imageLoader)
+            }
         }
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView(
+        library: FakeBurstLibrary(authorizationStatus: .authorized, burstsToReturn: []),
+        imageLoader: FakeImageLoader()
+    )
 }
